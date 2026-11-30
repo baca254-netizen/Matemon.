@@ -1,0 +1,6 @@
+{
+  "name": "MateArgentí.cat | Base Internacional de Mates Artesans i Yerba",
+  "description": "La botiga internacional de mates artesanals argentins amb seu a Catalunya (.cat). Traçabilitat de mestres artesans, selecció de yerba mate, finançament en quotes i extres personalitzats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

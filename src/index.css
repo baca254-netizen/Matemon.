@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Register typed color custom properties so gradients, top bars & accents morph smoothly */
+@property --flag-primary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0284c7;
+}
+@property --flag-secondary {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #38bdf8;
+}
+@property --flag-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f59e0b;
+}
+@property --top-bar-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0f172a;
+}
+@property --scrim-1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(224, 242, 254, 0.72);
+}
+@property --scrim-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0.68);
+}
+@property --scrim-3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(254, 243, 199, 0.62);
+}
+@property --rib-1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #38bdf8;
+}
+@property --rib-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --rib-3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f6b40e;
+}
+@property --rib-4 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #38bdf8;
+}
+
+:root {
+  --flag-primary: #0284c7;
+  --flag-secondary: #38bdf8;
+  --flag-accent: #f59e0b;
+  --flag-ring: rgba(56, 189, 248, 0.35);
+  --top-bar-bg: #0f172a;
+  --scrim-1: rgba(224, 242, 254, 0.72);
+  --scrim-2: rgba(255, 255, 255, 0.68);
+  --scrim-3: rgba(254, 243, 199, 0.62);
+  --rib-1: #38bdf8;
+  --rib-2: #ffffff;
+  --rib-3: #f6b40e;
+  --rib-4: #38bdf8;
+}
+
+[data-country-theme="AR"] {
+  --flag-primary: #0284c7;
+  --flag-secondary: #74acdf;
+  --flag-accent: #f59e0b;
+  --flag-ring: rgba(116, 172, 223, 0.45);
+  --top-bar-bg: #0369a1;
+  --scrim-1: rgba(186, 230, 253, 0.70);
+  --scrim-2: rgba(255, 255, 255, 0.72);
+  --scrim-3: rgba(254, 240, 138, 0.58);
+  --rib-1: #74acdf;
+  --rib-2: #ffffff;
+  --rib-3: #f6b40e;
+  --rib-4: #74acdf;
+}
+
+[data-country-theme="UY"] {
+  --flag-primary: #1d4ed8;
+  --flag-secondary: #2563eb;
+  --flag-accent: #eab308;
+  --flag-ring: rgba(29, 78, 216, 0.4);
+  --top-bar-bg: #1e3a8a;
+  --scrim-1: rgba(191, 219, 254, 0.74);
+  --scrim-2: rgba(255, 255, 255, 0.72);
+  --scrim-3: rgba(254, 240, 138, 0.60);
+  --rib-1: #0038a8;
+  --rib-2: #ffffff;
+  --rib-3: #fcd116;
+  --rib-4: #0038a8;
+}
+
+[data-country-theme="BR"] {
+  --flag-primary: #15803d;
+  --flag-secondary: #22c55e;
+  --flag-accent: #eab308;
+  --flag-ring: rgba(22, 163, 74, 0.4);
+  --top-bar-bg: #15803d;
+  --scrim-1: rgba(167, 243, 208, 0.70);
+  --scrim-2: rgba(254, 249, 195, 0.68);
+  --scrim-3: rgba(191, 219, 254, 0.64);
+  --rib-1: #009b3a;
+  --rib-2: #fedf00;
+  --rib-3: #002776;
+  --rib-4: #009b3a;
+}
+
+[data-country-theme="PY"] {
+  --flag-primary: #dc2626;
+  --flag-secondary: #1d4ed8;
+  --flag-accent: #1d4ed8;
+  --flag-ring: rgba(220, 38, 38, 0.35);
+  --top-bar-bg: #b91c1c;
+  --scrim-1: rgba(254, 202, 202, 0.68);
+  --scrim-2: rgba(255, 255, 255, 0.74);
+  --scrim-3: rgba(191, 219, 254, 0.70);
+  --rib-1: #d52b1e;
+  --rib-2: #ffffff;
+  --rib-3: #ffffff;
+  --rib-4: #0038a8;
+}
+
+.country-theme-root {
+  transition:
+    --flag-primary 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --flag-secondary 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --flag-accent 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --top-bar-bg 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --scrim-1 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --scrim-2 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --scrim-3 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --rib-1 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --rib-2 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --rib-3 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --rib-4 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Fluid, tactile transitions on every button & interactive element */
+button,
+a,
+[role="button"],
+input,
+select,
+textarea {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity, filter;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:hover:not(:disabled),
+a[role="button"]:hover {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled),
+a[role="button"]:active {
+  transform: scale(0.965);
+  transition-duration: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a,
+  [role="button"],
+  .country-theme-root {
+    transition-duration: 0ms !important;
+    transform: none !important;
+  }
+}
+
+/* Dynamic Flag Theme Classes evaluated directly at element level so overrides apply & animate smoothly */
+.flag-top-bar {
+  background-color: var(--top-bar-bg);
+  transition: background-color 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flag-ribbon {
+  background: linear-gradient(90deg, var(--rib-1) 0%, var(--rib-2) 34%, var(--rib-3) 50%, var(--rib-2) 66%, var(--rib-4) 100%);
+  transition:
+    --rib-1 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --rib-2 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --rib-3 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --rib-4 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flag-scrim-layer {
+  background: linear-gradient(135deg, var(--scrim-1) 0%, var(--scrim-2) 50%, var(--scrim-3) 100%);
+  transition:
+    --scrim-1 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --scrim-2 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    --scrim-3 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flag-accent-btn {
+  background-color: var(--flag-primary);
+  color: #ffffff;
+  transition:
+    background-color 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms ease,
+    filter 240ms ease;
+}
+
+.flag-accent-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.flag-accent-text {
+  color: var(--flag-primary);
+  transition: color 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flag-accent-border {
+  border-color: var(--flag-primary);
+  transition: border-color 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
