@@ -29,7 +29,7 @@ export const BLOG_POSTS: BlogPost[] = [
       fr: '4 min lecture',
     },
     date: '14 Nov 2026',
-    image: '/src/assets/images/mate_camionero_cuero_1793815552760.jpg',
+    image: '/src/assets/images/mate_algarrobo_bombilla_1796233937346.jpg',
     title: {
       ca: 'Com curar un mate de carabassa natural sense esquerdar-lo',
       es: 'Cómo curar un mate de calabaza natural sin que se agriete',
@@ -89,7 +89,7 @@ export const BLOG_POSTS: BlogPost[] = [
       fr: '5 min lecture',
     },
     date: '10 Nov 2026',
-    image: '/src/assets/images/yerba_mate_artesanal_1793815553714.jpg',
+    image: '/src/assets/images/yerba_chimarrao_fresca_1796233936430.jpg',
     title: {
       ca: 'PU1 Uruguaiana, Chimarrão Brasuca o Barbacuá: quina triar?',
       es: 'PU1 Uruguaya, Chimarrão Brasileño o Barbacuá: ¿cuál elegir?',
@@ -209,7 +209,7 @@ export const BLOG_POSTS: BlogPost[] = [
       fr: '3 min lecture',
     },
     date: '01 Nov 2026',
-    image: '/src/assets/images/hero_mate_argentino_1793815551419.jpg',
+    image: '/src/assets/images/guampa_terere_paraguay_1796233935033.jpg',
     title: {
       ca: 'Per què mai has de bullir l’aigua del mate (la regla dels 78°C)',
       es: 'Por qué nunca debes hervir el agua del mate (la regla de los 78°C)',
@@ -252,4 +252,245 @@ export const BLOG_POSTS: BlogPost[] = [
       ],
     },
   },
+  {
+    id: 'terere-unesco-paraguay',
+    category: {
+      ca: 'Terroirs',
+      es: 'Terroirs',
+      pt: 'Terroirs',
+      en: 'Terroirs',
+      fr: 'Terroirs',
+    },
+    readTime: {
+      ca: '4 min lectura',
+      es: '4 min lectura',
+      pt: '4 min leitura',
+      en: '4 min read',
+      fr: '4 min lecture',
+    },
+    date: '24 Nov 2026',
+    image: '/src/assets/images/yerba_terere_menta_py_1796233936788.jpg',
+    title: {
+      ca: 'Tereré Paraguaià i Pohã Ñana: Patrimoni Immaterial de la UNESCO',
+      es: 'Tereré Paraguayo y Pohã Ñana: Patrimonio Inmaterial de la UNESCO',
+      pt: 'Tereré Paraguaio e Pohã Ñana: Patrimônio Imaterial da UNESCO',
+      en: 'Paraguayan Tereré & Pohã Ñana: UNESCO Cultural Heritage',
+      fr: 'Tereré Paraguayen et Pohã Ñana : Patrimoine de l’UNESCO',
+    },
+    excerpt: {
+      ca: 'Descobreix per què el ritual del mate fred amb herbes picades al morter és símbol d’amistat i frescor al Paraguai.',
+      es: 'Descubre por qué el mate frío con hierbas machacadas en mortero es símbolo de pausa, frescura y amistad en Paraguay.',
+      pt: 'Descubra como o ritual do tereré gelado com ervas medicinais une tradição guarani e refrescância o ano todo.',
+      en: 'How ice-cold yerba steeped with mortar-crushed medicinal herbs became an emblem of Paraguayan hospitality.',
+      fr: 'Comment l’infusion glacée aux herbes pilées est devenue un symbole vivant de convivialité au Paraguay.',
+    },
+    content: {
+      ca: [
+        'Declarada Patrimoni Cultural Immaterial per la UNESCO el 2020, la tradició del tereré combina fulles de yerba mate de tall gruixut amb una gerra d’aigua molt freda repleta de gel i herbes remeieres (pohã ñana).',
+        'A Itapúa i Asunción es prepara una guampa en cuir o banya per protegir les mans de la condensació i mantenir la beguda gelada durant hores.',
+        'És ideal per a l’estiu mediterrani: revitalitza, hidrata i conserva tota la riquesa mineral de l’Ilex paraguariensis sense cap calor excessiu.'
+      ],
+      es: [
+        'Declarada Patrimonio Cultural Inmaterial de la UNESCO en 2020, la práctica del tereré une hojas gruesas de yerba mate con agua bien helada y hierbas refrescantes machacadas en mortero (pohã ñana).',
+        'En Paraguay se sirve tradicionalmente en guampa recubierta de cuero para aislar el frío y no mojar la mano al compartir la ronda.',
+        'Es una alternativa refrescante extraordinaria para días soleados, combinando hidratación botánica y energía natural.'
+      ],
+      pt: [
+        'Reconhecido como Patrimônio Cultural Imaterial da UNESCO, o tereré paraguaio combina erva-mate de corte grosso com água trincando de gelada e ervas aromáticas frescas.',
+        'A tradicional guampa forrada em couro evita o suor do gelo e mantém a bebida fria por horas em dias de calor intenso.',
+        'Experimente combinar com menta, limão espremido na jarra e hortelã.'
+      ],
+      en: [
+        'Inscribed by UNESCO in 2020 as Intangible Cultural Heritage, Paraguayan tereré pairs coarse-cut yerba leaves with chilled water and crushed pohã ñana botanical herbs.',
+        'Poured into a leather-wrapped guampa that shields hands from condensation, tereré delivers cool clarity throughout sunny afternoons.',
+        'Add crushed mint, verbena, or fresh lime zest to the thermos for an invigorating summer ritual.'
+      ],
+      fr: [
+        'Classé au patrimoine immatériel de l’UNESCO, le tereré associe la yerba maté à coupe grossière à de l’eau glacée infusée d’herbes médicinales pilées au mortier.',
+        'Servi dans une guampa gainée de cuir, il reste glacé tout l’après-midi sans humidifier la main.',
+        'Parfait avec de la menthe fraîche ou du citron vert pendant l’été.'
+      ],
+    },
+  },
+  {
+    id: 'montanita-perfecta',
+    category: {
+      ca: 'Guia del Cebador',
+      es: 'Guía del Cebador',
+      pt: 'Preparo Perfeito',
+      en: 'Brewing Science',
+      fr: 'Infusion',
+    },
+    readTime: {
+      ca: '4 min lectura',
+      es: '4 min lectura',
+      pt: '4 min leitura',
+      en: '4 min read',
+      fr: '4 min lecture',
+    },
+    date: '20 Nov 2026',
+    image: '/src/assets/images/mate_cuero_crudo_tiento_1796235266895.jpg',
+    title: {
+      ca: 'Com armar la "muntanyeta" perfecta perquè el mate no es renti mai',
+      es: 'Cómo armar la "montañita" perfecta para que el mate no se lave',
+      pt: 'Como fazer o morrinho perfeito para o mate render o termo inteiro',
+      en: 'How to Build the Iconic "Montañita" Slope So Flavor Lasts',
+      fr: 'Réussir la "montañita" parfaite pour éviter de laver votre maté',
+    },
+    excerpt: {
+      ca: 'Tècnica de cebada pas a pas perquè tot un termo mantingui l’escuma i el sabor sense negar les fulles.',
+      es: 'Técnica paso a paso para mantener la espuma y el sabor intenso durante un termo completo sin inundar la yerba.',
+      pt: 'Técnica simples em 45 graus para preservar metade da erva seca e garantir sabor constante até o fim.',
+      en: 'Keep half of your leaves dry at the start so every refill extracts fresh aroma all afternoon.',
+      fr: 'Gardez une réserve sèche à 45° pour préserver l’onctuosité de votre maté du début à la fin.',
+    },
+    content: {
+      ca: [
+        'Omplir el mate de yerba fins a tres quartes parts i agitar-lo cap per avall amb el palmell de la mà fa que la pols pugi amunt i no s’embussi la bombilla.',
+        'Inclina el recipient a 45 graus abans d’abocar un rajolí d’aigua tèbia just al buit inferior. Deixa-ho reposar dos minuts perquè les fulles s’inflin.',
+        'Insereix la bombilla tapant-ne el broquet amb el polze i ceba sempre arran de la paret humida, deixant el cim sec per alliberar sabor a poc a poc.'
+      ],
+      es: [
+        'Llena tres cuartos del mate, tapa la boca con la mano y agítalo suavemente boca abajo para distribuir el polvo lejos del fondo.',
+        'Inclina a 45° formando una pendiente firme, hidrata el hueco vacío con agua tibia durante dos minutos e introduce la bombilla tapando la boquilla con el pulgar.',
+        'Ceba siempre sobre el borde húmedo junto a la bombilla: así la reserva seca irá liberando sabor progresivamente durante todo el termo.'
+      ],
+      pt: [
+        'Encha até 3/4 da cuia, tampe com a mão e chacoalhe inclinado a 45 graus para formar o morrinho lateral sem compactar em excesso.',
+        'Hidrate o vão livre com água morna por 2 minutos antes de encaixar a bomba.',
+        'Despeje a água a 78°C sempre junto ao cano da bomba para conservar o topo seco e aromático.'
+      ],
+      en: [
+        'Fill your mate three-quarters full, cover the mouth with your palm, and tilt at a 45° angle while shaking gently so powder settles high rather than clogging the base.',
+        'Pour a small splash of warm water into the empty lower pocket and wait two minutes for the bottom leaves to expand and form a sturdy wall.',
+        'Seat your bombilla firmly while capping the mouthpiece with your thumb, then pour exclusively near the straw.'
+      ],
+      fr: [
+        'Remplissez aux 3/4, couvrez avec la paume et inclinez à 45° pour tasser les feuilles d’un seul côté.',
+        'Humidifiez le creux avec de l’eau tiède pendant 2 minutes puis insérez la bombilla.',
+        'Versez toujours près du tube pour libérer progressivement les arômes sans noyer le sommet sec.'
+      ],
+    },
+  },
+  {
+    id: 'bombillas-alpaca-limpieza',
+    category: {
+      ca: 'Manteniment',
+      es: 'Mantenimiento',
+      pt: 'Cuidados',
+      en: 'Craft Care',
+      fr: 'Entretien',
+    },
+    readTime: {
+      ca: '3 min lectura',
+      es: '3 min lectura',
+      pt: '3 min leitura',
+      en: '3 min read',
+      fr: '3 min lecture',
+    },
+    date: '18 Nov 2026',
+    image: '/src/assets/images/bombilla_pico_loro_alpaca_1796235266197.jpg',
+    title: {
+      ca: 'Bombilles d’alpaca cincelada vs acer inoxidable i neteja mensual',
+      es: 'Bombillas de alpaca cincelada vs acero inoxidable y limpieza profunda',
+      pt: 'Bombas de alpaca cinzelada vs inox e limpeza mensal profunda',
+      en: 'Chiseled Alpaca vs Stainless Bombillas & Monthly Deep Cleaning',
+      fr: 'Bombillas en maillechort vs inox et nettoyage en profondeur',
+    },
+    excerpt: {
+      ca: 'Quan triar alpaca o acer i com bullir la bombilla amb bicarbonat cada mes per recuperar la brillantor i la fluïdesa.',
+      es: 'Diferencias térmicas entre ambos metales y cómo hacer una limpieza mensual con bicarbonato para que siempre tire perfecto.',
+      pt: 'Vantagens térmicas da alpaca e passo a passo simples para higienizar sua bomba com bicarbonato.',
+      en: 'Keep your draw silky smooth with a five-minute simmering baking soda bath once a month.',
+      fr: 'Entretenir l’intérieur de votre bombilla et préserver son débit en cinq minutes.',
+    },
+    content: {
+      ca: [
+        'L’alpaca massissa és el metall preferit dels artesans: treballada en relleu no escalfa en excés el llavi i permet gravar anells florals o geometria pampa irrepetibles.',
+        'Un cop al mes, col·loca la bombilla en un cassó d’aigua amb una culleradeta de bicarbonat de sodi i bull-la 10 minuts per dissoldre qualsevol resta herbàcia interna.',
+        'Esbandeix-la sota l’aixeta i passa el raspall fi per la base abans d’estrenar nova yerba.'
+      ],
+      es: [
+        'La alpaca ofrece una estética platera artesanal incomparable y permite burilar anillos decorativos en el cuello sin deformarse.',
+        'Una vez al mes, sumerge la bombilla en agua hirviendo con una cucharada de bicarbonato de sodio durante 10 minutos para limpiar todo el interior del filtro.',
+        'Enjuaga con agua fría, pasa una escobilla fina y recupera el flujo original desde la primera cebada.'
+      ],
+      pt: [
+        'A alpaca maciça une beleza artesanal única ao toque confortável nos lábios e acabamento cinzelado exclusivo.',
+        'Uma vez por mês, ferva a bomba em água com uma colher de bicarbonato de sódio por 10 minutos para remover resíduos internos.',
+        'Enxágue bem e aproveite o fluxo perfeito novamente.'
+      ],
+      en: [
+        'Solid alpaca silver pairs silversmith art with comfortable lip feel and detailed burin-engraved collars.',
+        'Once a month, simmer your bombilla for 10 minutes in water with a tablespoon of baking soda to dissolve built-up botanical tannins.',
+        'Rinse thoroughly with clean water and enjoy unobstructed flow again.'
+      ],
+      fr: [
+        'Le maillechort massif se prête admirablement au ciselage floral tout en offrant une prise en bouche agréable.',
+        'Une fois par mois, faites bouillir votre bombilla 10 minutes avec une cuillère de bicarbonate pour libérer le filtre interne.',
+        'Rincez à l’eau claire pour retrouver un tirage fluide.'
+      ],
+    },
+  },
+  {
+    id: 'pasion-sin-fronteras',
+    category: {
+      ca: 'Cultura Matera',
+      es: 'Cultura Matera',
+      pt: 'Cultura Matera',
+      en: 'Mate Culture',
+      fr: 'Culture Maté',
+    },
+    readTime: {
+      ca: '5 min lectura',
+      es: '5 min lectura',
+      pt: '5 min leitura',
+      en: '5 min read',
+      fr: '5 min lecture',
+    },
+    date: '02 Des 2026',
+    image: '/src/assets/images/ronda_mate_tradicion_1796235266367.jpg',
+    title: {
+      ca: 'Una passió que no té fronteres: de la Pampa i els Andes al món',
+      es: 'Una pasión que no tiene fronteras: de la ronda del Cono Sur al mundo',
+      pt: 'Uma paixão sem fronteiras: da roda sul-americana para o mundo',
+      en: 'A Passion Without Borders: From Patagonia to Barcelona',
+      fr: 'Une passion sans frontières : du Cône Sud à Barcelone',
+    },
+    excerpt: {
+      ca: 'Per què compartir un mate travessa oceans, idiomes i generacions mantenint intacta l’essència de trobada.',
+      es: 'Por qué el ritual de cebar un mate une culturas entre Argentina, Uruguay, Brasil, Paraguay y Europa con respeto por el oficio.',
+      pt: 'Como o mate ultrapassa distâncias geográficas e conecta amigos através do artesanato autêntico.',
+      en: 'Why passing a single hand-chiseled mate bridges continents, craftsmanship, and unhurried conversation.',
+      fr: 'Comment le rituel du maté partagé relie continents, savoir-faire et moments authentiques.',
+    },
+    content: {
+      ca: [
+        'Pocs gestos quotidians diuen tant sense paraules com passar un mate calent. A la Pampa, als peus dels Andes, a Montevideo o en un estudi de Barcelona, el temps s’alenteix quan algú ceba.',
+        'El nostre lema «Una pasión que no tiene fronteras» resumeix aquesta connexió real entre els mestres orfebres del Con Sud i els amants del mate arreu d’Europa.',
+        'Amb cada peça numerada i cada fulla de yerba traçable celebrem un ofici que creua fronteres mantenint viva la seva ànima artesanal.'
+      ],
+      es: [
+        'Pocos gestos cotidianos comunican tanto sin prisa como pasar un mate bien cebado. Desde los paisajes de la Patagonia y Misiones hasta Barcelona, el mate transforma una pausa en encuentro.',
+        'Nuestro lema «Una pasión que no tiene fronteras» celebra ese puente vivo entre los plateros criollos, las cooperativas yerbateras y quienes disfrutan del ritual en cualquier rincón del planeta.',
+        'Cada calabaza elegida, cada virola cincelada a buril y cada cosecha regional mantienen encendida una tradición compartida.'
+      ],
+      pt: [
+        'Poucos gestos unem tantas pessoas como compartilhar um bom chimarrão ou mate. Dos campos do sul americano até a Europa, a roda aproxima histórias.',
+        'Nosso lema «Una pasión que no tiene fronteras» traduz o respeito pelo artesão de origem e pelo ritual cotidiano sem barreiras.',
+        'Cada cuia moldada à mão e cada erva selecionada carregam essa conexão verdadeira.'
+      ],
+      en: [
+        'Few everyday rituals slow the clock like sharing a single well-steeped mate. From Patagonian valleys and Misiones forests to Barcelona terraces, the gourd invites genuine conversation.',
+        'Our motto «Una pasión que no tiene fronteras» honors the living bridge between South American silversmiths, yerba cooperatives, and communities worldwide.',
+        'Every hand-chiseled rim and harvest keeps that cross-border warmth alive.'
+      ],
+      fr: [
+        'Peu de rituels quotidiens invitent autant au partage qu’un maté passé de main en main. Des plaines de Patagonie aux ateliers de Barcelone, la tradition reste vivante.',
+        'Notre devise « Una pasión que no tiene fronteras » rend hommage aux orfèvres et producteurs sud-américains qui font voyager ce savoir-faire à travers le monde.',
+        'Chaque pièce ciselée porte cette passion commune.'
+      ],
+    },
+  },
 ];
+

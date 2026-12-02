@@ -4,6 +4,18 @@ export type Currency = 'EUR' | 'USD' | 'ARS' | 'GBP';
 
 export type OriginCountry = 'AR' | 'UY' | 'BR' | 'PY';
 
+export type AppView =
+  | 'home'
+  | 'catalog'
+  | 'studio'
+  | 'yerba'
+  | 'about'
+  | 'suppliers'
+  | 'blog'
+  | 'financing'
+  | 'contact'
+  | 'tracking';
+
 export interface CustomMateConfig {
   baseModel: 'imperial' | 'camionero' | 'torpedo' | 'cuia_brasilera';
   virolaStyle: 'alpaca_flores' | 'alpaca_guarda_pampa' | 'alpaca_sol_mayo' | 'alpaca_lisa';
@@ -68,8 +80,8 @@ export interface Product {
   id: string;
   slug: string;
   name: Record<Language, string>;
-  category: 'mate' | 'yerba';
-  subCategory: 'imperial' | 'camionero' | 'torpedo' | 'algarrobo' | 'cuia' | 'organica' | 'barbacua' | 'despalada' | 'chimarrao' | 'terere';
+  category: 'mate' | 'yerba' | 'accessory';
+  subCategory: 'imperial' | 'camionero' | 'torpedo' | 'algarrobo' | 'cuia' | 'guampa' | 'bombilla' | 'termo' | 'organica' | 'barbacua' | 'despalada' | 'chimarrao' | 'terere';
   originCountry: OriginCountry;
   shortDescription: Record<Language, string>;
   fullDescription: Record<Language, string>;

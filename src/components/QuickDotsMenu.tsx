@@ -6,7 +6,6 @@ import {
   Box,
   CreditCard,
   ShieldCheck,
-  BookOpen,
   Volume2,
   VolumeX,
   Sparkles,
@@ -16,16 +15,14 @@ import {
   ShoppingBag,
   ArrowUp,
   Phone,
-  Hammer,
   Compass,
   Newspaper,
-  MessageSquarePlus,
-  Flag,
-  RotateCcw,
   Truck,
 } from 'lucide-react';
-import { Currency, Language, OriginCountry } from '../types';
+import { AppView, Currency, Language, OriginCountry } from '../types';
 import { TRANSLATIONS } from '../data/i18n';
+import { PRODUCTS } from '../data/products';
+import { BLOG_POSTS } from '../data/blog';
 import { CountryFlag } from './CountryFlag';
 
 interface QuickDotsMenuProps {
@@ -36,11 +33,9 @@ interface QuickDotsMenuProps {
   cartCount: number;
   onOpenCart: () => void;
   onOpenAssistant: () => void;
-  onNavigateSection: (sectionId: string) => void;
+  activeView: AppView;
+  onSelectView: (view: AppView, sectionAnchor?: string) => void;
   onFilterCountry: (country: OriginCountry, category?: 'all' | 'mates' | 'yerba') => void;
-  activeCountryTheme: OriginCountry | null;
-  onSelectFlagTheme: (country: OriginCountry | null) => void;
-  onOpenTracking: () => void;
 }
 
 export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
@@ -51,11 +46,9 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
   cartCount,
   onOpenCart,
   onOpenAssistant,
-  onNavigateSection,
+  activeView,
+  onSelectView,
   onFilterCountry,
-  activeCountryTheme,
-  onSelectFlagTheme,
-  onOpenTracking,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isSoundPlaying, setIsSoundPlaying] = useState(false);
@@ -63,7 +56,6 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
 
   const t = (key: string) => TRANSLATIONS[lang][key] || key;
 
-  // Web Audio API ambient mate pouring sound generator
   const toggleMateSound = () => {
     try {
       if (isSoundPlaying) {
@@ -148,11 +140,31 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
 
   const currencies: Currency[] = ['EUR', 'USD', 'ARS', 'GBP'];
 
-  const flagThemes: { code: OriginCountry; label: string }[] = [
-    { code: 'AR', label: 'Argentina' },
-    { code: 'UY', label: 'Uruguay' },
-    { code: 'BR', label: 'Brasil' },
-    { code: 'PY', label: 'Paraguay' },
+  const homeTitle: Record<Language, string> = {
+    ca: 'Inici & Portada',
+    es: 'Inicio & Portada',
+    pt: 'Início & Capa',
+    en: 'Home Overview',
+    fr: 'Accueil',
+  };
+
+  const apartados: {
+    view: AppView;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+    tag?: string;
+    anchor?: string;
+  }[] = [
+    { view: 'home', label: homeTitle[lang], icon: Compass, anchor: 'hero' },
+    { view: 'catalog', label: t('nav.all'), icon: Box, tag: `${PRODUCTS.length}` },
+    { view: 'studio', label: t('nav.customizer'), icon: Sparkles, tag: '3D' },
+    { view: 'yerba', label: `${t('nav.yerba')} & ${t('nav.guide')}`, icon: Leaf },
+    { view: 'blog', label: t('nav.blog'), icon: Newspaper, tag: `${BLOG_POSTS.length}` },
+    { view: 'about', label: `${t('nav.about')} & ${t('nav.artisans')}`, icon: Compass },
+    { view: 'suppliers', label: t('nav.suppliers'), icon: ShieldCheck },
+    { view: 'financing', label: t('nav.financing'), icon: CreditCard, tag: '0%' },
+    { view: 'contact', label: `${t('nav.contactQuote')} & ${t('nav.suggestions')}`, icon: Phone },
+    { view: 'tracking', label: t('nav.tracking'), icon: Truck },
   ];
 
   return (
@@ -168,11 +180,11 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
         title={t('dots.header')}
         className={`relative p-2 rounded-lg border cursor-pointer flex items-center justify-center ${
           isOpen
-            ? 'bg-sky-50 flag-accent-border text-slate-900 shadow-xs ring-1 ring-sky-300/60'
-            : 'bg-white hover:bg-slate-100/90 border-slate-200 text-slate-700 shadow-xs hover:border-slate-300'
+            ? 'bg-[#AFD5AA]/40 flag-accent-border text-[#2D2821] shadow-xs'
+            : 'bg-[#FFFCF7] hover:bg-[#AFD5AA]/25 border-[#5C5346]/25 text-[#5C5346] shadow-xs'
         }`}
       >
-        <MoreHorizontal className="w-5 h-5 text-slate-800" />
+        <MoreHorizontal className="w-5 h-5" />
       </motion.button>
 
       {/* Dropdown Panel */}
@@ -184,7 +196,7 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="fixed inset-0 z-40 bg-slate-900/15 backdrop-blur-[2px]"
+              className="fixed inset-0 z-40 bg-[#2D2821]/25 backdrop-blur-[2px]"
               onClick={() => setIsOpen(false)}
             />
 
@@ -193,23 +205,25 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: -4 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute -right-12 sm:right-0 mt-2.5 w-[calc(100vw-1.5rem)] max-w-sm sm:w-96 max-h-[82vh] overflow-y-auto bg-white/98 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/90 z-50 divide-y divide-slate-100 text-slate-800"
+              className="absolute -right-10 sm:right-0 mt-2.5 w-[calc(100vw-1.5rem)] max-w-sm sm:w-96 max-h-[82vh] overflow-y-auto bg-[#FFFCF7] rounded-2xl shadow-2xl border border-[#5C5346]/20 z-50 divide-y divide-[#5C5346]/10 text-[#2D2821]"
             >
-              {/* Header with Company Logo */}
-              <div className="px-4 py-3 bg-gradient-to-r from-sky-50 via-white to-amber-50 flex items-center justify-between sticky top-0 z-10 border-b border-slate-100">
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src="/assets/aistudio/Tierra_Mate_con_Flecha_Ascendente_014f4ffe.png"
-                    alt="Matemon"
-                    referrerPolicy="no-referrer"
-                    className="w-7 h-7 object-contain shrink-0"
-                  />
+              {/* Header with Enlarged Company Logo & Slogan */}
+              <div className="px-4 py-3.5 bg-[#AFD5AA]/25 flex items-center justify-between sticky top-0 z-10 border-b border-[#5C5346]/15 backdrop-blur-md">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-xl bg-[#FFFCF7] border border-[#5C5346]/15 p-1 flex items-center justify-center shrink-0">
+                    <img
+                      src="/assets/aistudio/Tierra_Mate_con_Flecha_Ascendente_014f4ffe.png"
+                      alt="Matemon"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
                   <div>
-                    <h3 className="text-xs font-bold tracking-wide text-slate-900">
+                    <h3 className="font-display text-sm font-bold tracking-tight text-[#2D2821]">
                       {t('dots.header')}
                     </h3>
-                    <span className="text-[11px] text-slate-500 block">
-                      {t('dots.subheader')}
+                    <span className="text-[11px] text-[#5C5346] block">
+                      «Una pasión que no tiene fronteras»
                     </span>
                   </div>
                 </div>
@@ -217,305 +231,137 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
                 <button
                   onClick={() => setIsOpen(false)}
                   aria-label="Close"
-                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-md hover:bg-slate-200/50 cursor-pointer"
+                  className="p-1.5 text-[#5C5346] hover:text-[#2D2821] rounded-md hover:bg-[#AFD5AA]/40 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="p-2.5 space-y-2.5">
-                {/* 1. Primary Store Navigation */}
-                <div className="p-2 bg-slate-50/90 rounded-xl space-y-1 border border-slate-100">
-                  <span className="text-[11px] font-semibold text-slate-500 block px-2 mb-1">
-                    {t('dots.navSection')}
+                {/* 1. Distinct Store Apartats */}
+                <div className="p-2 bg-white/80 rounded-xl space-y-1 border border-[#5C5346]/15">
+                  <span className="text-[11px] font-semibold text-[#5C5346] block px-2 mb-1">
+                    Apartats · {t('dots.navSection')}
                   </span>
 
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('custom-studio'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-amber-700 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                      <span>{t('nav.customizer')}</span>
-                    </span>
-                    <span className="text-[10px] font-mono font-semibold text-amber-700">3D</span>
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('catalog'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-sky-700 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Box className="w-3.5 h-3.5 flag-accent-text" />
-                      <span>{t('nav.all')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('yerba-section'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-emerald-700 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Leaf className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>{t('nav.yerba')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('about-section'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-sky-700 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Compass className="w-3.5 h-3.5 flag-accent-text" />
-                      <span>{t('nav.about')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('blog-section'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-sky-700 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Newspaper className="w-3.5 h-3.5 flag-accent-text" />
-                      <span>{t('nav.blog')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('suppliers-section'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-slate-900 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <ShieldCheck className="w-3.5 h-3.5 text-slate-600" />
-                      <span>{t('nav.suppliers')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('artisans-section'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-sky-700 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Hammer className="w-3.5 h-3.5 text-sky-600" />
-                      <span>{t('nav.artisans')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('financing-section'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-sky-800 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <CreditCard className="w-3.5 h-3.5 text-sky-600" />
-                      <span>{t('nav.financing')}</span>
-                    </span>
-                    <span className="text-[10px] font-mono font-semibold text-emerald-700">0%</span>
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('guide-section'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-amber-800 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-                      <span>{t('nav.guide')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('suggestions-section'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-sky-700 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <MessageSquarePlus className="w-3.5 h-3.5 flag-accent-text" />
-                      <span>{t('nav.suggestions')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(onOpenTracking)}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-sky-700 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Truck className="w-3.5 h-3.5 flag-accent-text" />
-                      <span>{t('nav.tracking')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-
-                  <button
-                    onClick={() => handleAction(() => onNavigateSection('contact-quote-section'))}
-                    className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white text-xs font-semibold text-slate-800 hover:text-sky-700 flex items-center justify-between cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Phone className="w-3.5 h-3.5 text-sky-600" />
-                      <span>{t('nav.contactQuote')}</span>
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
+                  {apartados.map((item) => {
+                    const Icon = item.icon;
+                    const isCurrent = activeView === item.view;
+                    return (
+                      <button
+                        key={item.view}
+                        onClick={() => handleAction(() => onSelectView(item.view, item.anchor))}
+                        className={`w-full text-left px-2.5 py-2 rounded-lg text-xs font-semibold flex items-center justify-between cursor-pointer ${
+                          isCurrent
+                            ? 'bg-[#AFD5AA]/45 text-[#2D2821] border border-[#5C5346]/20'
+                            : 'hover:bg-[#AFD5AA]/20 text-[#5C5346] hover:text-[#2D2821]'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 min-w-0">
+                          <Icon className="w-3.5 h-3.5 flag-accent-text shrink-0" />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        {item.tag ? (
+                          <span className="text-[10px] font-mono font-bold text-[#5C5346] bg-[#AFD5AA]/50 px-1.5 py-0.5 rounded shrink-0">
+                            {item.tag}
+                          </span>
+                        ) : (
+                          <ArrowRight className="w-3.5 h-3.5 text-[#5C5346]/60 shrink-0" />
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
 
-                {/* 2. Country Flag Theme Palette Switcher */}
-                <div className="p-2.5 rounded-xl bg-slate-50/90 border border-slate-100 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-800">
-                    <span className="flex items-center gap-1.5">
-                      <Flag className="w-3.5 h-3.5 flag-accent-text" />
-                      <span>{t('theme.dotsTitle')}</span>
-                    </span>
-                    {activeCountryTheme && (
-                      <button
-                        onClick={() => onSelectFlagTheme(null)}
-                        className="text-[11px] font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 cursor-pointer"
-                      >
-                        <RotateCcw className="w-3 h-3" />
-                        <span>{t('theme.resetBtn')}</span>
-                      </button>
-                    )}
+                {/* 2. Quick Country Yerba Filter Shortcuts (automatically tints colors to country) */}
+                <div className="p-2.5 rounded-xl bg-white/80 border border-[#5C5346]/15 space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#2D2821]">
+                    <Leaf className="w-3.5 h-3.5 flag-accent-text" />
+                    <span>{t('dots.yerbaTitle')}</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-1.5 text-xs">
-                    {flagThemes.map((ft) => (
+                    {[
+                      { code: 'UY' as OriginCountry, label: 'Uruguay', desc: t('dots.uyDesc') },
+                      { code: 'BR' as OriginCountry, label: 'Brasil', desc: t('dots.brDesc') },
+                      { code: 'PY' as OriginCountry, label: 'Paraguay', desc: t('dots.pyDesc') },
+                      { code: 'AR' as OriginCountry, label: 'Argentina', desc: t('dots.arDesc') },
+                    ].map((c) => (
                       <button
-                        key={ft.code}
-                        onClick={() => onSelectFlagTheme(ft.code)}
-                        className={`p-2 rounded-lg border text-left flex items-center gap-2 cursor-pointer ${
-                          activeCountryTheme === ft.code
-                            ? 'flag-accent-btn border-transparent shadow-xs font-bold'
-                            : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800'
-                        }`}
+                        key={c.code}
+                        onClick={() => handleAction(() => onFilterCountry(c.code, 'yerba'))}
+                        className="p-1.5 rounded-lg bg-[#FFFCF7] hover:bg-[#AFD5AA]/25 border border-[#5C5346]/20 text-left flex items-center gap-2 cursor-pointer"
                       >
-                        <CountryFlag country={ft.code} className="w-5 h-3.5 rounded-[2px]" />
-                        <span className="truncate text-[11px]">{ft.label}</span>
+                        <CountryFlag country={c.code} className="w-5 h-3.5 rounded-[2px]" />
+                        <div className="truncate">
+                          <span className="font-semibold block text-[11px] text-[#2D2821]">{c.label}</span>
+                          <span className="text-[10px] text-[#5C5346] block truncate">{c.desc}</span>
+                        </div>
                       </button>
                     ))}
                   </div>
                 </div>
 
-                {/* 3. Quick Country Yerba Filter Shortcuts */}
-                <div className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-100 space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                    <Leaf className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>{t('dots.yerbaTitle')}</span>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-1.5 text-xs">
-                    <button
-                      onClick={() => handleAction(() => onFilterCountry('UY', 'yerba'))}
-                      className="p-1.5 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 text-left flex items-center gap-2 cursor-pointer"
-                    >
-                      <CountryFlag country="UY" className="w-5 h-3.5 rounded-[2px]" />
-                      <div className="truncate">
-                        <span className="font-semibold block text-[11px] text-slate-800">Uruguay</span>
-                        <span className="text-[10px] text-slate-500 block truncate">{t('dots.uyDesc')}</span>
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => handleAction(() => onFilterCountry('BR', 'yerba'))}
-                      className="p-1.5 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 text-left flex items-center gap-2 cursor-pointer"
-                    >
-                      <CountryFlag country="BR" className="w-5 h-3.5 rounded-[2px]" />
-                      <div className="truncate">
-                        <span className="font-semibold block text-[11px] text-slate-800">Brasil</span>
-                        <span className="text-[10px] text-slate-500 block truncate">{t('dots.brDesc')}</span>
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => handleAction(() => onFilterCountry('PY', 'yerba'))}
-                      className="p-1.5 rounded-lg bg-white hover:bg-rose-50 border border-slate-200 text-left flex items-center gap-2 cursor-pointer"
-                    >
-                      <CountryFlag country="PY" className="w-5 h-3.5 rounded-[2px]" />
-                      <div className="truncate">
-                        <span className="font-semibold block text-[11px] text-slate-800">Paraguay</span>
-                        <span className="text-[10px] text-slate-500 block truncate">{t('dots.pyDesc')}</span>
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => handleAction(() => onFilterCountry('AR', 'yerba'))}
-                      className="p-1.5 rounded-lg bg-white hover:bg-sky-50 border border-slate-200 text-left flex items-center gap-2 cursor-pointer"
-                    >
-                      <CountryFlag country="AR" className="w-5 h-3.5 rounded-[2px]" />
-                      <div className="truncate">
-                        <span className="font-semibold block text-[11px] text-slate-800">Argentina</span>
-                        <span className="text-[10px] text-slate-500 block truncate">{t('dots.arDesc')}</span>
-                      </div>
-                    </button>
-                  </div>
-                </div>
-
                 {/* 4. Tools & AI Assistant */}
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-semibold text-slate-500 block px-1">
+                  <span className="text-[11px] font-semibold text-[#5C5346] block px-1">
                     {t('dots.toolsSection')}
                   </span>
 
-                  {/* Launch AI Assistant */}
                   <button
                     onClick={() => handleAction(onOpenAssistant)}
-                    className="w-full text-left p-2 rounded-xl bg-sky-50/70 hover:bg-sky-100/80 border border-sky-200/70 flex items-center gap-3 cursor-pointer"
+                    className="w-full text-left p-2 rounded-xl bg-[#AFD5AA]/30 hover:bg-[#AFD5AA]/50 border border-[#5C5346]/15 flex items-center gap-3 cursor-pointer"
                   >
                     <div className="w-8 h-8 rounded-lg flag-accent-btn flex items-center justify-center shrink-0">
                       <Bot className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="text-xs font-bold text-slate-900 block">
+                      <span className="text-xs font-bold text-[#2D2821] block">
                         {t('dots.aiLabel')}
                       </span>
-                      <p className="text-[11px] text-slate-600 truncate">
+                      <p className="text-[11px] text-[#5C5346] truncate">
                         {t('dots.aiDesc')}
                       </p>
                     </div>
                   </button>
 
-                  {/* Launch 3D Designer */}
                   <button
-                    onClick={() => handleAction(() => onNavigateSection('custom-studio'))}
-                    className="w-full text-left p-2 rounded-xl bg-amber-50/60 hover:bg-amber-100/70 border border-amber-200/70 flex items-center gap-3 cursor-pointer"
+                    onClick={() => handleAction(() => onSelectView('studio'))}
+                    className="w-full text-left p-2 rounded-xl bg-white hover:bg-[#AFD5AA]/25 border border-[#5C5346]/15 flex items-center gap-3 cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#AFD5AA] text-[#2D2821] flex items-center justify-center shrink-0">
                       <Box className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="text-xs font-bold text-slate-900 block">
+                      <span className="text-xs font-bold text-[#2D2821] block">
                         {t('dots.studio3dLabel')}
                       </span>
-                      <p className="text-[11px] text-slate-600 truncate">
+                      <p className="text-[11px] text-[#5C5346] truncate">
                         {t('dots.studio3dDesc')}
                       </p>
                     </div>
                   </button>
 
-                  {/* Ambient Sound Toggle */}
                   <button
                     onClick={toggleMateSound}
                     className={`w-full text-left p-2 rounded-xl border flex items-center gap-3 cursor-pointer ${
                       isSoundPlaying
-                        ? 'bg-amber-100/80 border-amber-300'
-                        : 'bg-white hover:bg-slate-50 border-slate-200'
+                        ? 'bg-[#AFD5AA]/40 border-[#5C5346]/30'
+                        : 'bg-white hover:bg-[#AFD5AA]/20 border-[#5C5346]/15'
                     }`}
                   >
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                        isSoundPlaying ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-700'
+                        isSoundPlaying ? 'bg-[#5C5346] text-[#FFFCF7]' : 'bg-[#AFD5AA]/35 text-[#5C5346]'
                       }`}
                     >
                       {isSoundPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="text-xs font-bold text-slate-900 block">
+                      <span className="text-xs font-bold text-[#2D2821] block">
                         {isSoundPlaying ? t('dots.soundStop') : t('dots.soundPlay')}
                       </span>
-                      <p className="text-[11px] text-slate-500 truncate">
+                      <p className="text-[11px] text-[#5C5346] truncate">
                         {t('dots.soundDesc')}
                       </p>
                     </div>
@@ -523,9 +369,9 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
                 </div>
 
                 {/* 5. Quick Language & Currency Switchers */}
-                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-2.5">
+                <div className="p-2.5 rounded-xl bg-white/80 border border-[#5C5346]/15 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-slate-600">
+                    <span className="text-[11px] font-semibold text-[#5C5346]">
                       {t('dots.langLabel')}:
                     </span>
                     <div className="flex flex-wrap items-center gap-1 justify-end">
@@ -535,8 +381,8 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
                           onClick={() => onSelectLang(l.code)}
                           className={`px-2 py-1 text-[11px] font-semibold rounded cursor-pointer ${
                             lang === l.code
-                              ? 'bg-slate-900 text-white'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                              ? 'bg-[#5C5346] text-[#FFFCF7]'
+                              : 'bg-[#FFFCF7] text-[#5C5346] border border-[#5C5346]/20 hover:bg-[#AFD5AA]/25'
                           }`}
                         >
                           {l.label}
@@ -546,7 +392,7 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-slate-600">
+                    <span className="text-[11px] font-semibold text-[#5C5346]">
                       {t('dots.currencyLabel')}:
                     </span>
                     <div className="flex items-center gap-1">
@@ -557,7 +403,7 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
                           className={`px-2 py-1 text-[11px] font-mono font-semibold rounded cursor-pointer ${
                             currency === c
                               ? 'flag-accent-btn'
-                              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                              : 'bg-[#FFFCF7] text-[#5C5346] border border-[#5C5346]/20 hover:bg-[#AFD5AA]/25'
                           }`}
                         >
                           {c}
@@ -568,8 +414,8 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
                 </div>
               </div>
 
-              {/* Quick Footer Bar: Open Cart & Scroll to Top */}
-              <div className="p-2.5 bg-slate-50 flex items-center justify-between gap-2 sticky bottom-0 border-t border-slate-100">
+              {/* Quick Footer Bar */}
+              <div className="p-2.5 bg-[#FFFCF7] flex items-center justify-between gap-2 sticky bottom-0 border-t border-[#5C5346]/15">
                 <button
                   onClick={() => handleAction(onOpenCart)}
                   className="flex-1 py-2 px-3 rounded-lg flag-accent-btn text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
@@ -579,7 +425,7 @@ export const QuickDotsMenu: React.FC<QuickDotsMenuProps> = ({
                 </button>
                 <button
                   onClick={() => handleAction(() => window.scrollTo({ top: 0, behavior: 'smooth' }))}
-                  className="py-2 px-3 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                  className="py-2 px-3 rounded-lg bg-[#AFD5AA]/35 hover:bg-[#AFD5AA]/60 border border-[#5C5346]/20 text-[#2D2821] text-xs font-semibold flex items-center gap-1 cursor-pointer"
                 >
                   <ArrowUp className="w-3.5 h-3.5" />
                   <span>{t('dots.scrollTop')}</span>

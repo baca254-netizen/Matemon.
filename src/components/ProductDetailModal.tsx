@@ -1,9 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import { X, Check, ShieldCheck, Sparkles, Plus, Minus, CreditCard, ChevronRight, MapPin, Feather, Box } from 'lucide-react';
-import { Currency, Language, Product, ProductExtra, CartExtraSelection } from '../types';
+import { Currency, Language, Product, CartExtraSelection } from '../types';
 import { ARTISANS } from '../data/artisans';
 import { PRODUCT_EXTRAS } from '../data/extras';
 import { formatPrice, TRANSLATIONS } from '../data/i18n';
+import { CountryFlag } from './CountryFlag';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -13,6 +14,7 @@ interface ProductDetailModalProps {
   currency: Currency;
   onAddToCart: (product: Product, quantity: number, extras: CartExtraSelection[]) => void;
   onSelectArtisan: (artisanId: string) => void;
+  onOpenStudio?: () => void;
 }
 
 export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
@@ -23,6 +25,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   currency,
   onAddToCart,
   onSelectArtisan,
+  onOpenStudio,
 }) => {
   if (!isOpen || !product) return null;
 
@@ -81,8 +84,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         {/* Modal Top Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/70 shrink-0">
           <div className="flex items-center gap-2">
-            <span className="text-xs uppercase tracking-wider font-semibold text-sky-700">
-              {product.category === 'mate' ? 'Mate d\'Autor Argentí' : 'Yerba Mate de Bosc'}
+            <CountryFlag country={product.originCountry} className="w-5 h-3.5 rounded-[2px] shrink-0" />
+            <span className="text-xs uppercase tracking-wider font-semibold flag-accent-text">
+              {product.category === 'mate' ? 'Mate d\'Autor' : product.category === 'accessory' ? 'Accessori Orfebre' : 'Yerba Mate'}
             </span>
             <span aria-hidden="true" className="text-slate-300">·</span>
             <span className="text-xs text-slate-500 font-mono">
@@ -348,10 +352,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <button
                 onClick={() => {
                   onClose();
-                  const el = document.getElementById('custom-studio');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  if (onOpenStudio) {
+                    onOpenStudio();
+                  } else {
+                    const el = document.getElementById('custom-studio');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }
                 }}
-                className="px-3 py-1.5 text-xs font-semibold text-slate-950 bg-amber-400 hover:bg-amber-300 rounded-lg cursor-pointer shrink-0 transition-colors"
+                className="px-3 py-1.5 text-xs font-semibold text-[#2D2821] bg-[#AFD5AA] hover:bg-[#FFFCF7] rounded-lg cursor-pointer shrink-0 transition-colors"
               >
                 {lang === 'ca' && 'Obrir en 3D'}
                 {lang === 'es' && 'Abrir en 3D'}

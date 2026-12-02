@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Hammer, Sparkles, Check, Sun, ShieldCheck, CreditCard, ArrowRight, Eye, Box, Maximize2 } from 'lucide-react';
+import { Hammer, Sparkles, Sun, ShieldCheck, ArrowRight, Eye, Box, Maximize2 } from 'lucide-react';
 import { Currency, Language, Product, CartExtraSelection } from '../types';
 import { formatPrice, TRANSLATIONS } from '../data/i18n';
 import { Mate3DViewer } from './Mate3DViewer';
@@ -26,7 +26,7 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
   const [motif, setMotif] = useState<'sol' | 'flor' | 'laurel' | 'pampa'>('sol');
 
   // 3D View mode toggle ('2d' or '3d')
-  const [viewMode, setViewMode] = useState<'2d' | '3d'>('3d'); // default 3d so user sees it right away!
+  const [viewMode, setViewMode] = useState<'2d' | '3d'>('3d');
   const [is3DModalOpen, setIs3DModalOpen] = useState(false);
 
   // Base pricing
@@ -38,20 +38,20 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
   };
 
   const virolaAddons = {
-    flores: 12, // Hand-chiseled flowers
-    pampa: 10,  // Hand-chiseled pampa pattern
-    sol: 16,    // Solid bronze Sol de Mayo emblem
-    lisa: 0,    // Smooth mirror finish
+    flores: 12,
+    pampa: 10,
+    sol: 16,
+    lisa: 0,
   };
 
   const leatherAddons = {
     negro: 0,
     tabaco: 0,
     suela: 0,
-    crudo: 8, // Hand-stitched rawhide tientos
+    crudo: 8,
   };
 
-  const engravingPrice = 9; // Laser etched customization
+  const engravingPrice = 9;
 
   const totalCalculatedEur = useMemo(() => {
     return basePrices[model] + virolaAddons[virolaStyle] + leatherAddons[leatherColor] + engravingPrice;
@@ -122,35 +122,38 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
   };
 
   return (
-    <section id="custom-studio" className="py-14 lg:py-24 bg-slate-950/86 backdrop-blur-md text-white relative overflow-hidden border-b border-slate-800/80 transition-colors duration-500">
-      {/* Background accents */}
-      <div className="absolute top-0 right-10 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-10 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+    <section
+      id="custom-studio"
+      className="py-10 lg:py-16 bg-[#FFFCF7]/86 backdrop-blur-md text-[#2D2821] relative overflow-hidden border-b border-[#5C5346]/15 transition-colors duration-500"
+    >
+      {/* Subtle organic page-palette ambient accents */}
+      <div className="absolute top-0 right-10 w-80 h-80 bg-[#AFD5AA]/25 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-10 w-72 h-72 bg-[#5C5346]/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10">
         {/* Header with 2D / 3D Mode Switcher */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-wider">
-              <Hammer className="w-3.5 h-3.5" />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#5C5346]/15 pb-6">
+          <div className="max-w-3xl space-y-2.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#AFD5AA]/40 border border-[#5C5346]/20 text-[#2D2821] text-xs font-semibold">
+              <Hammer className="w-3.5 h-3.5 text-[#5C5346]" />
               <span>Matemon Atelier Orfebre</span>
             </div>
-            <h2 className="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-white [text-wrap:balance]">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#2D2821] [text-wrap:balance]">
               {t('custom.title')}
             </h2>
-            <p className="text-base text-slate-300">
+            <p className="text-sm sm:text-base text-[#5C5346]">
               {t('custom.subtitle')}
             </p>
           </div>
 
           {/* 2D / 3D View Switcher Button */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-800/90 rounded-xl border border-slate-700 self-start md:self-auto shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#AFD5AA]/25 rounded-xl border border-[#5C5346]/20 self-start md:self-auto shrink-0">
             <button
               onClick={() => setViewMode('2d')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer flex items-center gap-1.5 ${
                 viewMode === '2d'
-                  ? 'bg-white text-slate-900 font-bold shadow-sm'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#5C5346] text-[#FFFCF7] shadow-sm'
+                  : 'text-[#5C5346] hover:text-[#2D2821]'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -158,10 +161,10 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
             </button>
             <button
               onClick={() => setViewMode('3d')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer flex items-center gap-1.5 ${
                 viewMode === '3d'
-                  ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold shadow-sm'
-                  : 'text-amber-300 hover:text-amber-200'
+                  ? 'bg-[#AFD5AA] text-[#2D2821] font-bold shadow-sm border border-[#5C5346]/25'
+                  : 'text-[#5C5346] hover:text-[#2D2821]'
               }`}
             >
               <Box className="w-3.5 h-3.5" />
@@ -171,11 +174,10 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
         </div>
 
         {/* Builder Studio Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Live 3D / 2D Visualizer */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Live 3D / 2D Visualizer + Price Summary */}
           <div className="lg:col-span-6 space-y-4">
             {viewMode === '3d' ? (
-              /* Three.js Interactive 3D Canvas */
               <div className="space-y-3">
                 <Mate3DViewer
                   model={model}
@@ -187,11 +189,11 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
                   currency={currency}
                   totalPriceEur={totalCalculatedEur}
                 />
-                <div className="flex items-center justify-between text-xs text-slate-400 px-1">
-                  <span>Manten premut i mou el cursor per girar en 3D 360°.</span>
+                <div className="flex items-center justify-between text-xs text-[#5C5346] px-1">
+                  <span>Mantén premut i mou el cursor per girar en 3D 360°.</span>
                   <button
                     onClick={() => setIs3DModalOpen(true)}
-                    className="text-amber-300 hover:text-amber-200 underline flex items-center gap-1 cursor-pointer"
+                    className="font-semibold text-[#5C5346] hover:text-[#2D2821] underline flex items-center gap-1 cursor-pointer"
                   >
                     <Maximize2 className="w-3 h-3" />
                     <span>Pantalla Completa</span>
@@ -199,9 +201,8 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
                 </div>
               </div>
             ) : (
-              /* 2D Photo Realistic Studio Preview */
-              <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-4 shadow-xl">
-                <div className="relative rounded-xl overflow-hidden bg-slate-900 aspect-4/3 border border-slate-700 group">
+              <div className="p-4 rounded-2xl bg-[#FFFCF7] border border-[#5C5346]/20 space-y-4 shadow-md">
+                <div className="relative rounded-xl overflow-hidden bg-[#2D2821] aspect-4/3 border border-[#5C5346]/25 group">
                   <img
                     src="/src/assets/images/mate_cincelado_taller_1793816551292.jpg"
                     alt="Mate Cincelat Personalitzat a la Virola"
@@ -210,8 +211,8 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
                   />
 
                   {/* Overlaid Live Engraving Metal Plate Visualizer */}
-                  <div className="absolute inset-x-6 top-1/3 transform -translate-y-1/2 p-3 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 text-slate-900 rounded border border-white/80 shadow-2xl flex items-center justify-between gap-3 backdrop-blur-xs">
-                    <div className="text-[10px] uppercase tracking-widest text-slate-500 font-mono">
+                  <div className="absolute inset-x-6 top-1/3 transform -translate-y-1/2 p-3 bg-[#FFFCF7]/95 text-[#2D2821] rounded-lg border border-[#5C5346]/30 shadow-xl flex items-center justify-between gap-3 backdrop-blur-xs">
+                    <div className="text-[10px] uppercase tracking-widest text-[#5C5346] font-mono">
                       {virolaStyle === 'flores' && 'CINCELAT FLORAL'}
                       {virolaStyle === 'pampa' && 'GUARDA PAMPA'}
                       {virolaStyle === 'sol' && 'SOL DE MAYO'}
@@ -219,31 +220,31 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
                     </div>
 
                     <div
-                      className={`text-base sm:text-lg font-bold tracking-widest text-slate-900 text-center flex-1 ${
-                        fontStyle === 'cursiva' ? 'font-editorial italic' : fontStyle === 'gotica' ? 'font-serif uppercase' : 'font-mono uppercase'
+                      className={`text-base sm:text-lg font-bold tracking-widest text-[#2D2821] text-center flex-1 ${
+                        fontStyle === 'cursiva' ? 'italic font-display' : fontStyle === 'gotica' ? 'uppercase font-display' : 'font-mono uppercase'
                       }`}
                     >
                       « {engravingText.trim() || 'EL TEU GRAVAT'} »
                     </div>
 
-                    <div className="text-amber-600">
-                      {motif === 'sol' && <Sun className="w-4 h-4 fill-amber-500 text-amber-500" />}
-                      {motif === 'flor' && <Sparkles className="w-4 h-4" />}
-                      {motif === 'laurel' && <span className="text-xs font-serif font-bold">🌿</span>}
+                    <div className="text-[#5C5346]">
+                      {motif === 'sol' && <Sun className="w-4 h-4 fill-[#AFD5AA] text-[#5C5346]" />}
+                      {motif === 'flor' && <Sparkles className="w-4 h-4 text-[#5C5346]" />}
+                      {motif === 'laurel' && <span className="text-xs font-bold">🌿</span>}
                       {motif === 'pampa' && <span className="text-xs font-mono font-bold">◈</span>}
                     </div>
                   </div>
 
-                  <div className="absolute bottom-3 left-3 bg-slate-950/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700 text-xs text-slate-300 flex items-center gap-2">
+                  <div className="absolute bottom-3 left-3 bg-[#2D2821]/88 backdrop-blur-md px-3 py-1.5 rounded-lg border border-[#FFFCF7]/20 text-xs text-[#FFFCF7] flex items-center gap-2">
                     <div
-                      className={`w-3.5 h-3.5 rounded-full border border-white/40 ${
+                      className={`w-3.5 h-3.5 rounded-full border border-[#FFFCF7]/50 ${
                         leatherColor === 'negro'
-                          ? 'bg-slate-900'
+                          ? 'bg-[#1D1C1A]'
                           : leatherColor === 'tabaco'
-                          ? 'bg-amber-950'
+                          ? 'bg-[#4B2C1B]'
                           : leatherColor === 'suela'
-                          ? 'bg-amber-700'
-                          : 'bg-amber-200'
+                          ? 'bg-[#8D4E23]'
+                          : 'bg-[#D8BA8E]'
                       }`}
                     />
                     <span className="capitalize">
@@ -254,21 +255,21 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
               </div>
             )}
 
-            {/* Price summary box */}
-            <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-3">
-              <div className="flex items-baseline justify-between">
+            {/* Price summary box styled with #FFFCF7 / #5C5346 / #AFD5AA */}
+            <div className="p-5 rounded-xl bg-[#FFFCF7] border border-[#5C5346]/20 shadow-sm space-y-4">
+              <div className="flex items-baseline justify-between gap-4">
                 <div>
-                  <span className="text-xs text-slate-400 block">Preu total comissió:</span>
-                  <span className="font-mono text-3xl font-bold text-white">
+                  <span className="text-xs text-[#5C5346] block">Preu total comissió:</span>
+                  <span className="font-mono text-3xl font-bold text-[#2D2821] tabular-nums">
                     {formatPrice(totalCalculatedEur, currency)}
                   </span>
                 </div>
-                <div className="text-right">
-                  <span className="text-[11px] text-slate-400 block">O finança en 3 quotes de:</span>
-                  <span className="font-mono text-base font-bold text-sky-400">
+                <div className="text-right space-y-1">
+                  <span className="text-[11px] text-[#5C5346] block">O finança en 3 quotes de:</span>
+                  <span className="font-mono text-base font-bold text-[#5C5346] block tabular-nums">
                     {formatPrice(installment3Eur, currency)}/mes
                   </span>
-                  <span className="text-[10px] text-emerald-400 font-medium block">
+                  <span className="inline-block text-[10px] bg-[#AFD5AA]/50 text-[#2D2821] px-2 py-0.5 rounded font-semibold">
                     0% TAE · Sense interessos
                   </span>
                 </div>
@@ -276,24 +277,24 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
 
               <button
                 onClick={handleCommissionMate}
-                className="w-full py-3.5 px-6 rounded-xl font-semibold text-xs text-slate-950 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 active:scale-[0.985] transition-all duration-200 ease-out shadow-lg flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
+                className="w-full py-3.5 px-6 rounded-xl font-semibold text-xs text-[#FFFCF7] bg-[#5C5346] hover:bg-[#2D2821] active:scale-[0.985] transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
               >
                 <span>{t('custom.addToCart')}</span>
-                <ArrowRight className="w-4 h-4 text-slate-950" />
+                <ArrowRight className="w-4 h-4 text-[#AFD5AA]" />
               </button>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400 pt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="flex items-center justify-center gap-2 text-[11px] text-[#5C5346] pt-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#5C5346]" />
                 <span>Fabricació artesanal personalitzada en 48-72h des de taller</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Customization Controls */}
-          <div className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-6 space-y-4">
             {/* Step 1: Base Model */}
-            <div className="p-5 rounded-xl bg-slate-800/60 border border-slate-700 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 block">
+            <div className="p-5 rounded-xl bg-[#FFFCF7] border border-[#5C5346]/20 shadow-xs space-y-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5C5346] block">
                 {t('custom.step1')}
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -305,23 +306,23 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
                 ].map((item) => (
                   <button
                     key={item.id}
-                    onClick={() => setModel(item.id as any)}
+                    onClick={() => setModel(item.id as 'imperial' | 'camionero' | 'torpedo' | 'cuia')}
                     className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
                       model === item.id
-                        ? 'border-amber-400 bg-amber-400/10 text-white ring-1 ring-amber-400'
-                        : 'border-slate-700 hover:border-slate-600 bg-slate-800/80 text-slate-300'
+                        ? 'border-[#5C5346] bg-[#AFD5AA]/40 text-[#2D2821] ring-1 ring-[#5C5346] shadow-xs'
+                        : 'border-[#5C5346]/20 hover:border-[#5C5346]/45 bg-[#FFFCF7] text-[#5C5346]'
                     }`}
                   >
-                    <span className="font-bold text-xs block">{item.name}</span>
-                    <span className="text-[11px] text-slate-400 block mt-0.5">{item.desc}</span>
+                    <span className="font-bold text-xs block text-[#2D2821]">{item.name}</span>
+                    <span className="text-[11px] text-[#5C5346] block mt-0.5">{item.desc}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Step 2: Virola Style */}
-            <div className="p-5 rounded-xl bg-slate-800/60 border border-slate-700 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 block">
+            <div className="p-5 rounded-xl bg-[#FFFCF7] border border-[#5C5346]/20 shadow-xs space-y-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5C5346] block">
                 {t('custom.step2')}
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -333,61 +334,65 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
                 ].map((v) => (
                   <button
                     key={v.id}
-                    onClick={() => setVirolaStyle(v.id as any)}
+                    onClick={() => setVirolaStyle(v.id as 'flores' | 'pampa' | 'sol' | 'lisa')}
                     className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
                       virolaStyle === v.id
-                        ? 'border-amber-400 bg-amber-400/10 text-white ring-1 ring-amber-400'
-                        : 'border-slate-700 hover:border-slate-600 bg-slate-800/80 text-slate-300'
+                        ? 'border-[#5C5346] bg-[#AFD5AA]/40 text-[#2D2821] ring-1 ring-[#5C5346] shadow-xs'
+                        : 'border-[#5C5346]/20 hover:border-[#5C5346]/45 bg-[#FFFCF7] text-[#5C5346]'
                     }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-xs">{v.name}</span>
-                      <span className="font-mono text-[10px] text-amber-400">{v.price}</span>
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-bold text-xs text-[#2D2821]">{v.name}</span>
+                      <span className="font-mono text-[10px] font-bold text-[#5C5346] bg-[#AFD5AA]/45 px-1.5 py-0.5 rounded">
+                        {v.price}
+                      </span>
                     </div>
-                    <span className="text-[11px] text-slate-400 block mt-0.5">{v.desc}</span>
+                    <span className="text-[11px] text-[#5C5346] block mt-0.5">{v.desc}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Step 3: Leather Finish */}
-            <div className="p-5 rounded-xl bg-slate-800/60 border border-slate-700 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-400 block">
+            <div className="p-5 rounded-xl bg-[#FFFCF7] border border-[#5C5346]/20 shadow-xs space-y-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5C5346] block">
                 {t('custom.step3')}
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
-                  { id: 'tabaco', name: 'Marró Tabac', color: 'bg-amber-950', desc: 'Assaonat amb nous' },
-                  { id: 'negro', name: 'Negre Atzabeja', color: 'bg-slate-900', desc: 'Gra profund' },
-                  { id: 'suela', name: 'Suela Natural', color: 'bg-amber-700', desc: 'Adobat vegetal pur' },
-                  { id: 'crudo', name: 'Crudo amb Tientos', color: 'bg-amber-200 text-slate-900', desc: 'Cosit a mà (+8€)' },
+                  { id: 'tabaco', name: 'Marró Tabac', color: 'bg-[#4B2C1B]', desc: 'Assaonat amb nous' },
+                  { id: 'negro', name: 'Negre Atzabeja', color: 'bg-[#1D1C1A]', desc: 'Gra profund' },
+                  { id: 'suela', name: 'Suela Natural', color: 'bg-[#8D4E23]', desc: 'Adobat vegetal pur' },
+                  { id: 'crudo', name: 'Crudo Tientos', color: 'bg-[#D8BA8E]', desc: 'Cosit a mà (+8€)' },
                 ].map((l) => (
                   <button
                     key={l.id}
-                    onClick={() => setLeatherColor(l.id as any)}
+                    onClick={() => setLeatherColor(l.id as 'negro' | 'tabaco' | 'suela' | 'crudo')}
                     className={`p-3 rounded-lg border text-left transition-all cursor-pointer ${
                       leatherColor === l.id
-                        ? 'border-amber-400 bg-amber-400/10 text-white ring-1 ring-amber-400'
-                        : 'border-slate-700 hover:border-slate-600 bg-slate-800/80 text-slate-300'
+                        ? 'border-[#5C5346] bg-[#AFD5AA]/40 text-[#2D2821] ring-1 ring-[#5C5346] shadow-xs'
+                        : 'border-[#5C5346]/20 hover:border-[#5C5346]/45 bg-[#FFFCF7] text-[#5C5346]'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 mb-1">
-                      <div className={`w-3.5 h-3.5 rounded-full border border-white/40 ${l.color}`} />
-                      <span className="font-bold text-xs">{l.name}</span>
+                      <div className={`w-3.5 h-3.5 rounded-full border border-[#5C5346]/40 shrink-0 ${l.color}`} />
+                      <span className="font-bold text-xs text-[#2D2821]">{l.name}</span>
                     </div>
-                    <span className="text-[11px] text-slate-400 block">{l.desc}</span>
+                    <span className="text-[11px] text-[#5C5346] block">{l.desc}</span>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Step 4: Live Laser Inscription */}
-            <div className="p-5 rounded-xl bg-slate-800/60 border border-slate-700 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-sky-400 block">
+            <div className="p-5 rounded-xl bg-[#FFFCF7] border border-[#5C5346]/20 shadow-xs space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#5C5346] block">
                   {t('custom.step4')}
                 </span>
-                <span className="text-xs text-amber-400 font-mono">+9,00 € (Inscripció Cincelada)</span>
+                <span className="text-xs text-[#2D2821] bg-[#AFD5AA]/45 px-2 py-0.5 rounded font-mono font-semibold">
+                  +9,00 € (Inscripció Cincelada)
+                </span>
               </div>
 
               <div className="space-y-3">
@@ -397,28 +402,28 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
                   value={engravingText}
                   onChange={(e) => setEngravingText(e.target.value)}
                   placeholder="Escriu les teves paraules a cincelar (ex: 'M.G.V.', 'Jordi 2026', 'Sol de Mayo')..."
-                  className="w-full px-4 py-2.5 rounded-lg border border-slate-600 bg-slate-900 text-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 font-mono"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#5C5346]/30 bg-white text-[#2D2821] text-sm focus:outline-none focus:ring-2 focus:ring-[#5C5346] font-mono"
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">
+                    <label className="block text-[11px] font-medium text-[#5C5346] mb-1">
                       Tipografia de l'orfebreria:
                     </label>
                     <div className="flex gap-1.5">
                       {[
-                        { id: 'cursiva', label: 'Cursiva Criolla' },
+                        { id: 'cursiva', label: 'Cursiva' },
                         { id: 'clasica', label: 'Clàssica' },
                         { id: 'gotica', label: 'Pampa' },
                       ].map((f) => (
                         <button
                           key={f.id}
                           type="button"
-                          onClick={() => setFontStyle(f.id as any)}
-                          className={`flex-1 py-1.5 text-xs rounded border transition-colors cursor-pointer ${
+                          onClick={() => setFontStyle(f.id as 'cursiva' | 'clasica' | 'gotica')}
+                          className={`flex-1 py-1.5 text-xs rounded-md border transition-colors cursor-pointer ${
                             fontStyle === f.id
-                              ? 'bg-amber-400 text-slate-950 font-bold border-amber-400'
-                              : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-600'
+                              ? 'bg-[#5C5346] text-[#FFFCF7] font-bold border-[#5C5346]'
+                              : 'bg-[#FFFCF7] text-[#5C5346] border-[#5C5346]/25 hover:bg-[#AFD5AA]/30'
                           }`}
                         >
                           {f.label}
@@ -428,12 +433,12 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-slate-400 mb-1">
+                    <label className="block text-[11px] font-medium text-[#5C5346] mb-1">
                       Motiu orfebre als laterals:
                     </label>
                     <div className="flex gap-1.5">
                       {[
-                        { id: 'sol', label: 'Sol Mayo' },
+                        { id: 'sol', label: 'Sol' },
                         { id: 'flor', label: 'Flor Lis' },
                         { id: 'laurel', label: 'Llorer' },
                         { id: 'pampa', label: 'Greca' },
@@ -441,11 +446,11 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
                         <button
                           key={m.id}
                           type="button"
-                          onClick={() => setMotif(m.id as any)}
-                          className={`flex-1 py-1.5 text-xs rounded border transition-colors cursor-pointer ${
+                          onClick={() => setMotif(m.id as 'sol' | 'flor' | 'laurel' | 'pampa')}
+                          className={`flex-1 py-1.5 text-xs rounded-md border transition-colors cursor-pointer ${
                             motif === m.id
-                              ? 'bg-amber-400 text-slate-950 font-bold border-amber-400'
-                              : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-600'
+                              ? 'bg-[#5C5346] text-[#FFFCF7] font-bold border-[#5C5346]'
+                              : 'bg-[#FFFCF7] text-[#5C5346] border-[#5C5346]/25 hover:bg-[#AFD5AA]/30'
                           }`}
                         >
                           {m.label}
@@ -462,18 +467,18 @@ export const CustomChiseledStudio: React.FC<CustomChiseledStudioProps> = ({
 
       {/* Fullscreen 3D Modal */}
       {is3DModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-4xl h-[85vh] bg-slate-900 rounded-2xl border border-slate-700 overflow-hidden shadow-2xl flex flex-col">
-            <div className="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between shrink-0">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D2821]/85 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="relative w-full max-w-4xl h-[85vh] bg-[#2D2821] rounded-2xl border border-[#5C5346]/50 overflow-hidden shadow-2xl flex flex-col">
+            <div className="p-4 bg-[#5C5346] border-b border-[#FFFCF7]/15 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <Box className="w-4 h-4 text-amber-400" />
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                <Box className="w-4 h-4 text-[#AFD5AA]" />
+                <h3 className="font-display text-sm font-bold text-[#FFFCF7] uppercase tracking-wider">
                   Inspecció 3D 360° en Detall
                 </h3>
               </div>
               <button
                 onClick={() => setIs3DModalOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white bg-slate-800"
+                className="p-1.5 rounded-lg text-[#FFFCF7] hover:bg-[#2D2821]/50 cursor-pointer"
               >
                 ✕
               </button>

@@ -42,7 +42,7 @@ export const ARTISANS: ArtisanProducer[] = [
     country: 'Argentina',
     experienceYears: 28,
     craftSpecialty: 'Cultiu de porongos de selva i curat natural de carabassa',
-    image: '/src/assets/images/mate_camionero_cuero_1793815552760.jpg',
+    image: '/src/assets/images/mate_torpedo_uruguayo_1796233935341.jpg',
     badge: {
       ca: 'Porongo de Selva Paranaense',
       es: 'Porongo de Selva Paranaense',
@@ -106,7 +106,7 @@ export const ARTISANS: ArtisanProducer[] = [
     country: 'Argentina',
     experienceYears: 45,
     craftSpecialty: 'Yerba mate agroecològica de bosc i secat barbacuá artesanal',
-    image: '/src/assets/images/yerba_mate_artesanal_1793815553714.jpg',
+    image: '/src/assets/images/yerba_uruguay_pu1_1796233936128.jpg',
     badge: {
       ca: 'Agroecològica Certificada',
       es: 'Agroecológica Certificada',

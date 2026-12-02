@@ -10,72 +10,72 @@
 @property --flag-primary {
   syntax: '<color>';
   inherits: true;
-  initial-value: #0284c7;
+  initial-value: #5C5346;
 }
 @property --flag-secondary {
   syntax: '<color>';
   inherits: true;
-  initial-value: #38bdf8;
+  initial-value: #AFD5AA;
 }
 @property --flag-accent {
   syntax: '<color>';
   inherits: true;
-  initial-value: #f59e0b;
+  initial-value: #5C5346;
 }
 @property --top-bar-bg {
   syntax: '<color>';
   inherits: true;
-  initial-value: #0f172a;
+  initial-value: #5C5346;
 }
 @property --scrim-1 {
   syntax: '<color>';
   inherits: true;
-  initial-value: rgba(224, 242, 254, 0.72);
+  initial-value: rgba(255, 252, 247, 0.90);
 }
 @property --scrim-2 {
   syntax: '<color>';
   inherits: true;
-  initial-value: rgba(255, 255, 255, 0.68);
+  initial-value: rgba(175, 213, 170, 0.24);
 }
 @property --scrim-3 {
   syntax: '<color>';
   inherits: true;
-  initial-value: rgba(254, 243, 199, 0.62);
+  initial-value: rgba(255, 252, 247, 0.92);
 }
 @property --rib-1 {
   syntax: '<color>';
   inherits: true;
-  initial-value: #38bdf8;
+  initial-value: #5C5346;
 }
 @property --rib-2 {
   syntax: '<color>';
   inherits: true;
-  initial-value: #ffffff;
+  initial-value: #FFFCF7;
 }
 @property --rib-3 {
   syntax: '<color>';
   inherits: true;
-  initial-value: #f6b40e;
+  initial-value: #AFD5AA;
 }
 @property --rib-4 {
   syntax: '<color>';
   inherits: true;
-  initial-value: #38bdf8;
+  initial-value: #5C5346;
 }
 
 :root {
-  --flag-primary: #0284c7;
-  --flag-secondary: #38bdf8;
-  --flag-accent: #f59e0b;
-  --flag-ring: rgba(56, 189, 248, 0.35);
-  --top-bar-bg: #0f172a;
-  --scrim-1: rgba(224, 242, 254, 0.72);
-  --scrim-2: rgba(255, 255, 255, 0.68);
-  --scrim-3: rgba(254, 243, 199, 0.62);
-  --rib-1: #38bdf8;
-  --rib-2: #ffffff;
-  --rib-3: #f6b40e;
-  --rib-4: #38bdf8;
+  --flag-primary: #5C5346;
+  --flag-secondary: #AFD5AA;
+  --flag-accent: #5C5346;
+  --flag-ring: rgba(175, 213, 170, 0.55);
+  --top-bar-bg: #5C5346;
+  --scrim-1: rgba(255, 252, 247, 0.90);
+  --scrim-2: rgba(175, 213, 170, 0.24);
+  --scrim-3: rgba(255, 252, 247, 0.92);
+  --rib-1: #5C5346;
+  --rib-2: #FFFCF7;
+  --rib-3: #AFD5AA;
+  --rib-4: #5C5346;
 }
 
 [data-country-theme="AR"] {
@@ -162,8 +162,9 @@ body {
   overflow-x: hidden;
 }
 
-.font-editorial {
-  font-family: var(--font-serif);
+h1, h2, h3, h4, .font-editorial, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
 /* Fluid, tactile transitions on every button & interactive element */

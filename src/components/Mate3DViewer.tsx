@@ -507,10 +507,10 @@ export const Mate3DViewer: React.FC<Mate3DViewerProps> = ({
     const pedestalGroup = new THREE.Group();
     scene.add(pedestalGroup);
 
-    // Matte Walnut / Slate Display Plinth
+    // Matte Warm Earth Display Plinth matching #5C5346 / #AFD5AA
     const plinthGeo = new THREE.CylinderGeometry(1.65, 1.75, 0.12, 64);
     const plinthMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
+      color: 0x3b342b,
       roughness: 0.85,
       metalness: 0.1,
     });
@@ -519,12 +519,12 @@ export const Mate3DViewer: React.FC<Mate3DViewerProps> = ({
     plinthMesh.receiveShadow = !isSoftwareGl;
     pedestalGroup.add(plinthMesh);
 
-    // Brushed brass ring around pedestal
+    // Brushed sage-alpaca accent ring around pedestal
     const plinthRingGeo = new THREE.TorusGeometry(1.68, 0.02, 16, 64);
     const plinthRingMat = new THREE.MeshStandardMaterial({
-      color: 0xd97706,
+      color: 0xafd5aa,
       roughness: 0.35,
-      metalness: 0.85,
+      metalness: 0.72,
     });
     const plinthRingMesh = new THREE.Mesh(plinthRingGeo, plinthRingMat);
     plinthRingMesh.rotation.x = Math.PI / 2;
@@ -874,18 +874,18 @@ export const Mate3DViewer: React.FC<Mate3DViewerProps> = ({
 
   return (
     <div
-      className={`relative w-full rounded-2xl overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border border-slate-700/80 shadow-2xl flex flex-col ${
+      className={`relative w-full rounded-2xl overflow-hidden bg-gradient-to-b from-[#2D2821] via-[#3A332B] to-[#23201B] border border-[#5C5346]/45 shadow-2xl flex flex-col ${
         isModal ? 'h-full min-h-[380px]' : 'h-[350px] sm:h-[480px] lg:h-[520px]'
       }`}
     >
       {/* 3D Viewport Header Overlay */}
       <div className="absolute top-3 inset-x-3 sm:top-4 sm:inset-x-4 z-20 flex items-center justify-between pointer-events-none">
-        <div className="bg-slate-900/90 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 rounded-xl border border-slate-700/80 shadow-lg flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
-          <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-400 shrink-0" />
-          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white">
+        <div className="bg-[#2D2821]/90 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 rounded-xl border border-[#5C5346]/60 shadow-lg flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
+          <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#AFD5AA] shrink-0" />
+          <span className="font-display text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#FFFCF7]">
             Visor 3D Studio HD
           </span>
-          <span className="hidden sm:inline text-[10px] font-bold px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 font-mono border border-sky-400/30">
+          <span className="hidden sm:inline text-[10px] font-bold px-1.5 py-0.2 rounded bg-[#AFD5AA]/20 text-[#AFD5AA] font-mono border border-[#AFD5AA]/35">
             PBR
           </span>
         </div>
@@ -894,7 +894,7 @@ export const Mate3DViewer: React.FC<Mate3DViewerProps> = ({
           {onClose && (
             <button
               onClick={onClose}
-              className="p-2 text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 backdrop-blur-md rounded-xl border border-slate-700 cursor-pointer shadow-md"
+              className="p-2 text-[#FFFCF7] hover:bg-[#5C5346] bg-[#2D2821]/85 backdrop-blur-md rounded-xl border border-[#5C5346]/60 cursor-pointer shadow-md"
               title="Tancar vista 3D"
             >
               <X className="w-4 h-4" />
@@ -908,14 +908,14 @@ export const Mate3DViewer: React.FC<Mate3DViewerProps> = ({
 
       {/* 3D Dock Controls Bar */}
       <div className="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 z-20 pointer-events-none">
-        <div className="max-w-xl mx-auto bg-slate-900/90 backdrop-blur-md border border-slate-700/90 rounded-xl p-2 sm:p-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2 sm:gap-3 pointer-events-auto">
+        <div className="max-w-xl mx-auto bg-[#2D2821]/92 backdrop-blur-md border border-[#5C5346]/60 rounded-xl p-2 sm:p-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2 sm:gap-3 pointer-events-auto">
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
               onClick={() => setAutoRotate(!autoRotate)}
               className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
                 autoRotate
-                  ? 'bg-amber-400 text-slate-950 font-bold border-amber-300 shadow-xs'
-                  : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'
+                  ? 'bg-[#AFD5AA] text-[#2D2821] font-bold border-[#AFD5AA] shadow-xs'
+                  : 'bg-[#5C5346]/45 text-[#FFFCF7] border-[#5C5346]/60 hover:bg-[#5C5346]/70'
               }`}
             >
               <RotateCw className="w-3.5 h-3.5" />
@@ -926,8 +926,8 @@ export const Mate3DViewer: React.FC<Mate3DViewerProps> = ({
               onClick={handleFocusVirola}
               className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-lg border flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
                 inspectFocus === 'virola'
-                  ? 'flag-accent-btn font-bold border-transparent shadow-xs'
-                  : 'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'
+                  ? 'bg-[#5C5346] text-[#FFFCF7] font-bold border-[#AFD5AA]/60 shadow-xs'
+                  : 'bg-[#5C5346]/45 text-[#FFFCF7] border-[#5C5346]/60 hover:bg-[#5C5346]/70'
               }`}
             >
               <ZoomIn className="w-3.5 h-3.5" />
@@ -936,7 +936,7 @@ export const Mate3DViewer: React.FC<Mate3DViewerProps> = ({
 
             <button
               onClick={handleResetCamera}
-              className="px-2 sm:px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 rounded-lg border border-slate-700 cursor-pointer"
+              className="px-2 sm:px-2.5 py-1.5 text-xs font-medium text-[#FFFCF7] hover:bg-[#5C5346]/70 bg-[#5C5346]/45 rounded-lg border border-[#5C5346]/60 cursor-pointer"
               title="Restablir càmera"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -944,8 +944,8 @@ export const Mate3DViewer: React.FC<Mate3DViewerProps> = ({
           </div>
 
           <div className="text-right ml-auto">
-            <span className="hidden sm:block text-[10px] text-slate-400 font-mono">Arrossega per girar</span>
-            <span className="font-mono text-xs font-bold text-amber-400">
+            <span className="hidden sm:block text-[10px] text-[#FFFCF7]/70 font-mono">Arrossega per girar</span>
+            <span className="font-mono text-xs font-bold text-[#AFD5AA] tabular-nums">
               {formatPrice(totalPriceEur, currency)}
             </span>
           </div>
